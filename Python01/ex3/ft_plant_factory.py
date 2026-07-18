@@ -1,31 +1,44 @@
 #!/usr/bin/env python3
+
+
 class Plant:
-    def __init__(self, name: str, height: float, age_days: int):
-        self.name = name
-        self.height = height
-        self.age_days = age_days
-        self.growth = round(height / age_days, 1)
-    
+    """A class representing a plant, ready to use after construction."""
+
+    def __init__(self, name: str, height: float, age: int,
+                 growth_rate: float = 0.8) -> None:
+        self.name: str = name
+        self.height: float = height
+        self.age: int = age
+        self.growth_rate: float = growth_rate
 
     def show(self) -> None:
-        save = self.name.capitalize()
-        print(f"{save}: {self.height}cm, {self.age_days} days old")
-    def age(self) -> None:
-        self.age_days += 1
-    
+        """Display plant information."""
+        print(f"{self.name}: {self.height}cm, {self.age} days old")
 
     def grow(self) -> None:
-        self.height = round(self.height + self.growth, 1)
+        """Simulate one day of growth."""
+        self.height = round(self.height + self.growth_rate, 1)
+
+    def age_plant(self) -> None:
+        """Increase the plant's age by one day."""
+        self.age += 1
 
 
-    def simulate(self) -> None:
-        before_height = self.height
-        print("=== Garden Plant Growth ===")
-        self.show()
-        for i in range(1, 8):
-            self.grow()
-            self.age()
-            print(f"=== Day {i} ===")
-            self.show()
-        print(f"Growth this week: {round(self.height - before_height, 1)}cm")
-    
+def ft_plant_factory() -> None:
+    """Create multiple plants and display them."""
+    plants: list[Plant] = [
+        Plant("Rose", 25.0, 30),
+        Plant("Oak", 200.0, 365),
+        Plant("Cactus", 5.0, 90),
+        Plant("Sunflower", 80.0, 45),
+        Plant("Fern", 15.0, 120),
+    ]
+
+    print("=== Plant Factory Output ===")
+    for plant in plants:
+        print("Created: ", end="")
+        plant.show()
+
+
+if __name__ == "__main__":
+    ft_plant_factory()

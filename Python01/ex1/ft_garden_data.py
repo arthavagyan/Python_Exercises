@@ -1,16 +1,26 @@
 #!/usr/bin/env python3
+
 class Plant:
-    def __init__(self, name: str, height: int, age: int) -> None:
-        self.name = name
-        self.height = height
-        self.age = age
-    
+    def __init__(self, name: str, height: float, age: int) -> None:
+        self.name: str = name
+        self.height: float = height
+        self.age: int = age
 
     def show(self) -> None:
-        save = self.name.capitalize()
-        print(f"{save}: {self.height}cm, {self.age} days old")
+        print(f"{self.name}: {self.height}cm, {self.age} days old")
+
+
+def ft_garden_data() -> None:
+    plants: list[Plant] = [
+        Plant("Rose", 25, 30),
+        Plant("Sunflower", 80, 45),
+        Plant("Cactus", 15, 120),
+    ]
+
+    print("=== Garden Plant Registry ===")
+    for plant in plants:
+        plant.show()
+
 
 if __name__ == "__main__":
-    print("=== Garden Plant Registry ===")
-    rose = Plant("rose", 25, 30)
-    rose.show()
+    ft_garden_data()
