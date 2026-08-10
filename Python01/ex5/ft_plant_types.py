@@ -119,23 +119,17 @@ class Vegetable(Plant):
 def ft_plant_types() -> None:
     """Demonstrate specialized plant types."""
     print("=== Garden Plant Types ===")
-
-    # Flower
     print("=== Flower")
     rose: Flower = Flower("Rose", 15.0, 10, "red")
     rose.show()
     print("[asking the rose to bloom]")
     rose.bloom()
     rose.show()
-
-    # Tree
     print("=== Tree")
     oak: Tree = Tree("Oak", 200.0, 365, 5.0)
     oak.show()
     print("[asking the oak to produce shade]")
     oak.produce_shade()
-
-    # Vegetable
     print("=== Vegetable")
     tomato: Vegetable = Vegetable("Tomato", 5.0, 10, "April", 0)
     tomato.show()
